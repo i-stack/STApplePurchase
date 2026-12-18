@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App Store 内购查询</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/lookup.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>App Store 内购查询</h1>
+    <form method="post">
+      <label>管理员令牌<input id="token" type="password" autocomplete="off" required value="{{ admin_token }}"></label>
+      <label>Apple 环境<select id="environment">
+        {% for environment in environments %}
+        <option>{{ environment }}</option>
+        {% endfor %}
+      </select></label>
+      <label>编号类型<select id="kind">
+        <option value="transaction">交易号</option>
+        <option value="order">收据订单号（仅 Production）</option>
+      </select></label>
+      <label>编号<input id="identifier" required maxlength="64" autocomplete="off"></label>
+      <button>查询</button>
+    </form>
+    <p id="status" role="status"></p>
+    <section id="results" aria-label="查询结果"></section>
+  </main>
+</body>
+</html>

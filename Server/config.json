@@ -1,0 +1,8 @@
+{
+  "bundle_id": "com.marsaidata.wwww",
+  "app_apple_id": 6773168843,
+  "environments": ["Sandbox", "Production"],
+  "products": {
+    "com.marsaidata.wwww.unlock.voucher": {}
+  }
+}
